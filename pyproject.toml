@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wifi-control-alexa"
+version = "0.1.0"
+description = "CLI-first Alexa control utility"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Wifi Control" }]
+dependencies = [
+  "alexapy>=1.26.0,<1.27",
+  "aiohttp>=3.8.4,<3.10",
+]
+
+[project.scripts]
+alexa = "src.cli:main"
+
+[tool.setuptools]
+packages = ["src", "src.backends"]

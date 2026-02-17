@@ -1,0 +1,38 @@
+Metadata-Version: 2.4
+Name: wifi-control-alexa
+Version: 0.1.0
+Summary: CLI-first Alexa control utility
+Author: Wifi Control
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: alexapy<1.27,>=1.26.0
+Requires-Dist: aiohttp<3.10,>=3.8.4
+
+# Wifi Control Alexa CLI
+
+CLI tool to control Alexa devices with announcements and routine triggers.
+
+## Setup
+
+1. Create virtual env and install:
+   - `python3 -m venv .venv`
+   - `source .venv/bin/activate`
+   - `pip install -e .`
+2. Create `.env`:
+   - `ALEXA_EMAIL=you@example.com`
+   - `ALEXA_REGION=us`
+3. Optional `config/devices.json`:
+   - `{ "living_room_echo": "YOUR_DEVICE_ID" }`
+
+## Commands
+
+- `alexa login --cookie "<cookie>" --csrf "<csrf>"`
+- `alexa devices`
+- `alexa routines`
+- `alexa announce --to living_room_echo --text "Dinner is ready"`
+- `alexa routine --name "Movie Time"`
+
+## Notes
+
+- Session data is stored in `.runtime/session.json` with user-only permissions.
+- Alexa API behavior can vary by account and region; verify commands with `alexa devices` first.
